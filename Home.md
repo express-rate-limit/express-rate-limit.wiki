@@ -11,4 +11,4 @@ Welcome to the `express-rate-limit` wiki!
 ### Guides
 
 - Common Use Cases
-- Creating a Store
+- [Creating a Store](https://github.com/nfriedly/express-rate-limit/wiki/Creating-Your-Own-Store)
