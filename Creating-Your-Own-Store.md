@@ -4,7 +4,7 @@ A custom store will internally track how many hits each identifier (IP address) 
 
 A `Store` must have `increment`, `decrement`, and `resetKey` methods. It may optionally have `init` and `resetAll` methods, as well as  a `constructor` and any private methods you want.
 
-The `increment` method is the primary interface between express-rate-limit and the store. It both adds 1 to the internal count and returns the new internal count as well as the time that the count will reach 0.
+The `increment` method is the primary interface between express-rate-limit and the store. It adds 1 to the internal count and returns an object the new internal count and the time that the count will reach 0.
 
 The `decrement` method is used to "uncount" requests when `skipSuccessfulRequests` or `skipFailedRequests` is enabled.
 
