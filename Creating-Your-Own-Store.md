@@ -1,4 +1,16 @@
-To create your own store, you must implement the `Store` interface. Here is an example to get you started:
+A custom store will internally track how many hits each identifier (IP address) has received and automatically reduce that hit count as time elapses. 
+
+A `Store` must have `increment`, `decrement`, and `resetKey` methods. It may optionally have `init` and `resetAll` methods and a `constructor`, as well as any private methods you want.
+
+The `increment` method is the primary interface between express-rate-limit and the store. It both adds 1 to the internal count and returns the new internal count as well as the time that the count will reach 0.
+
+The `decrement` method is used to "uncount" requests when `skipSuccessfulRequests` or `skipFailedRequests` is enabled.
+
+The `init` method tells the store how long it should remember a hit for via the `windowMs` option.
+
+# TypeScript / ES Module
+
+To create your own store in TypeScript, you must implement the `Store` interface. Here is an example to get you started:
 
 ```ts
 import rateLimit, {
@@ -37,7 +49,9 @@ class SomeStore implements Store {
 	/**
 	 * Method that actually initializes the store. Must be synchronous.
 	 *
-	 * @param options {Options} - The options used to setup the middleware.
+	 * This method is optional, it will be called only if it exists.
+	 *
+	 * @param options {Options} - The options used to setup express-rate-limit.
 	 *
 	 * @public
 	 */
@@ -88,6 +102,8 @@ class SomeStore implements Store {
 	/**
 	 * Method to reset everyone's hit counter.
 	 *
+	 * This method is optional, it is never called by express-rate-limit.
+	 *
 	 * @public
 	 */
 	async resetAll(): Promise<void> {
@@ -108,4 +124,94 @@ import SomeStore from './some-store.js'
 const limiter = rateLimit({
 	store: new SomeStore(),
 })
+```
+
+# JavaScript / CommonJS
+
+```js
+/**
+ * A `Store` that stores the hit count for each client.
+ *
+ * @public
+ */
+class SomeStore {
+
+	/**
+	 * @constructor for `SomeStore`. Only required if the user needs to pass
+	 * some store specific parameters. For example, in a Mongo Store, the user will
+	 * need to pass the URI, username and password for the Mongo database.
+	 *
+	 * @param customParam {string} - Some store-specific parameter.
+	 */
+	 constructor(customParam) {
+	   this.customParam = customParam;
+	 }
+
+
+	/**
+	 * Method that actually initializes the store. Must be synchronous.
+	 *
+	 * This method is optional, it will be called only if it exists.
+	 *
+	 * @param options {Options} - The options used to setup express-rate-limit.
+	 *
+	 * @public
+	 */
+	 init(options) {
+	   this.windowMs = options.windowMs;
+	 }
+
+	/**
+	 * Method to increment a client's hit counter.
+	 *
+	 * @param key {string} - The identifier for a client.
+	 *
+	 * @returns {IncrementResponse} - The number of hits and reset time for that client.
+	 *
+	 * @public
+	 */
+	 async increment(key) {
+	   // ...
+	   return {
+	     totalHits, // integer
+	     resetTime, // Date object
+	   };
+	 }
+
+	/**
+	 * Method to decrement a client's hit counter.
+	 *
+	 * @param key {string} - The identifier for a client.
+	 *
+	 * @public
+	 */
+	 async decrement(key) {
+	   // ...
+	 }
+
+	/**
+	 * Method to reset a client's hit counter.
+	 *
+	 * @param key {string} - The identifier for a client.
+	 *
+	 * @public
+	 */
+	 async resetKey(key) {
+	   // ...
+	 }
+
+	/**
+	 * Method to reset everyone's hit counter.
+	 *
+	 * This method is optional, it is never called by express-rate-limit.
+	 *
+	 * @public
+	 */
+	 async resetAll() {
+	   // ...
+	 }
+}
+
+// Export the store so others can use it
+module.exports = SomeStore;
 ```
