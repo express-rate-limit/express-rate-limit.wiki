@@ -13,7 +13,7 @@ The `init` method tells the store how long it should remember a hit for via the 
 Examples:
 
 * [TypeScript](#typescript)
-* [JavaScript / CommonJS](#javascript--commonjs)
+* [JavaScript](#javascript)
 
 # TypeScript
 
@@ -219,6 +219,9 @@ class SomeStore {
 	 }
 }
 
-// Export the store so others can use it
+// Export the store so others can use it (CommonJS style)
 module.exports = SomeStore;
+
+// or, ES Module style
+// export default SomeStore;
 ```
