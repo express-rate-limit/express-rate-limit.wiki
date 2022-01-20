@@ -1,23 +1,23 @@
-# Introduction
+### Overview
 
-A custom store will internally track how many hits each identifier (IP address) has received and automatically reduce that hit count as time elapses. 
+A custom store will internally track how many hits each identifier (IP address) has received and automatically reduce that hit count as time elapses.
 
-A `Store` must have `increment`, `decrement`, and `resetKey` methods. It may optionally have `init` and `resetAll` methods, as well as  a `constructor` and any private methods you want.
+A `Store` **must** have the `increment`, `decrement`, and `resetKey` public methods. It may optionally have the `init` and `resetAll` public methods, as well as a `constructor` and any number of private methods.
 
-The `increment` method is the primary interface between express-rate-limit and the store. It adds 1 to the internal count and returns an object the new internal count and the time that the count will reach 0.
+The `increment` method is the primary interface between the middleware and the store. It adds 1 to the internal count for a key and returns an object consisting of the new internal count (`totalHits`) and the time that the count will reach 0 (`resetTime`).
 
-The `decrement` method is used only to "uncount" requests when `skipSuccessfulRequests` or `skipFailedRequests` is enabled.
+The `decrement` method is used only to 'uncount' requests when one or both of the `skipSuccessfulRequests` or `skipFailedRequests` options are enabled.
 
-The `init` method tells the store how long it should remember a hit for via the `windowMs` option.
+The `init` method allows the store to set itself up using the options passed to the middleware. The store can get the `windowMs` option from this method.
 
 Examples:
 
-* [TypeScript](#typescript)
-* [JavaScript](#javascript)
+- [TypeScript](#typescript)
+- [JavaScript](#javascript)
 
-# TypeScript
+### TypeScript
 
-To create your own store in TypeScript, you must implement the `Store` interface. Here is an example to get you started:
+To create your own store in TypeScript, you must implement the `Store` interface provided by the library. Here is an example to get you started:
 
 ```ts
 import rateLimit, {
@@ -133,7 +133,7 @@ const limiter = rateLimit({
 })
 ```
 
-# JavaScript / CommonJS
+# JavaScript
 
 ```js
 /**
@@ -142,7 +142,6 @@ const limiter = rateLimit({
  * @public
  */
 class SomeStore {
-
 	/**
 	 * @constructor for `SomeStore`. Only required if the user needs to pass
 	 * some store specific parameters. For example, in a Mongo Store, the user will
@@ -151,9 +150,8 @@ class SomeStore {
 	 * @param customParam {string} - Some store-specific parameter.
 	 */
 	 constructor(customParam) {
-	   this.customParam = customParam;
+	   this.customParam = customParam
 	 }
-
 
 	/**
 	 * Method that actually initializes the store. Must be synchronous.
@@ -165,7 +163,7 @@ class SomeStore {
 	 * @public
 	 */
 	 init(options) {
-	   this.windowMs = options.windowMs;
+	   this.windowMs = options.windowMs
 	 }
 
 	/**
@@ -179,10 +177,11 @@ class SomeStore {
 	 */
 	 async increment(key) {
 	   // ...
+
 	   return {
-	     totalHits, // integer
-	     resetTime, // Date object
-	   };
+	     totalHits, // A positive integer
+	     resetTime, // A JS `Date` object
+	   }
 	 }
 
 	/**
@@ -219,9 +218,21 @@ class SomeStore {
 	 }
 }
 
-// Export the store so others can use it (CommonJS style)
-module.exports = SomeStore;
+// Export the store so others can use it
+// ...via the CommonJS style
+module.exports = SomeStore
+// ...or the ES Module style
+export default SomeStore
+```
 
-// or, ES Module style
-// export default SomeStore;
+You can then use the store as follows:
+
+```ts
+// Use `const ... = require('...')` instead if you are using CommonJS
+import rateLimit from 'express-rate-limit'
+import SomeStore from './some-store.js'
+
+const limiter = rateLimit({
+	store: new SomeStore(),
+})
 ```
