@@ -1,7 +1,3 @@
-
-
-## Usage
-
 ### Importing the Library
 
 This library is provided in ESM as well as CJS forms, and works with both
