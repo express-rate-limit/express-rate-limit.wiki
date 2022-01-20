@@ -6,7 +6,7 @@ A `Store` must have `increment`, `decrement`, and `resetKey` methods. It may opt
 
 The `increment` method is the primary interface between express-rate-limit and the store. It adds 1 to the internal count and returns an object the new internal count and the time that the count will reach 0.
 
-The `decrement` method is used to "uncount" requests when `skipSuccessfulRequests` or `skipFailedRequests` is enabled.
+The `decrement` method is used only to "uncount" requests when `skipSuccessfulRequests` or `skipFailedRequests` is enabled.
 
 The `init` method tells the store how long it should remember a hit for via the `windowMs` option.
 
