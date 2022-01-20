@@ -1,3 +1,5 @@
+# Introduction
+
 A custom store will internally track how many hits each identifier (IP address) has received and automatically reduce that hit count as time elapses. 
 
 A `Store` must have `increment`, `decrement`, and `resetKey` methods. It may optionally have `init` and `resetAll` methods and a `constructor`, as well as any private methods you want.
@@ -8,7 +10,12 @@ The `decrement` method is used to "uncount" requests when `skipSuccessfulRequest
 
 The `init` method tells the store how long it should remember a hit for via the `windowMs` option.
 
-# TypeScript / ES Module
+Examples:
+
+* [TypeScript](#typescript)
+* [JavaScript / CommonJS](#javascript--commonjs)
+
+# TypeScript
 
 To create your own store in TypeScript, you must implement the `Store` interface. Here is an example to get you started:
 
