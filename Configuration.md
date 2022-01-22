@@ -3,6 +3,7 @@
 ### `windowMs`
 
 > `number`
+
 Time frame for which requests are checked/remembered. Also used in the
 `Retry-After` header when the limit is reached.
 
@@ -16,6 +17,7 @@ Defaults to `60000` ms (= 1 minute).
 ### `max`
 
 > `number | function`
+
 The maximum number of connections to allow during the `window` before rate
 limiting the client.
 
@@ -42,6 +44,7 @@ const limiter = rateLimit({
 ### `message`
 
 > `any`
+
 The response body to send back when a client is rate limited.
 
 May be a `string`, JSON object, or any other value that Express's
@@ -53,6 +56,7 @@ Defaults to `'Too many requests, please try again later.'`
 ### `statusCode`
 
 > `number`
+
 The HTTP status code to send back when a client is rate limited.
 
 Defaults to `429` (HTTP 429 Too Many Requests - RFC 6585).
@@ -60,6 +64,7 @@ Defaults to `429` (HTTP 429 Too Many Requests - RFC 6585).
 ### `legacyHeaders`
 
 > `boolean`
+
 Whether to send the legacy rate limit headers for the limit
 (`X-RateLimit-Limit`), current usage (`X-RateLimit-Remaining`) and reset time
 (if the store provides it) (`X-RateLimit-Reset`) on all responses. If set to
@@ -72,6 +77,7 @@ Defaults to `true` (for backward compatibility).
 ### `standardHeaders`
 
 > `boolean`
+
 Whether to enable support for headers conforming to the
 [ratelimit standardization draft](https://github.com/ietf-wg-httpapi/ratelimit-headers/blob/main/draft-ietf-httpapi-ratelimit-headers.md)
 adopted by the IETF (`RateLimit-Limit`, `RateLimit-Remaining`, and, if the store
@@ -82,9 +88,11 @@ or instead of the `legacyHeaders` option.
 Defaults to `false` (for backward compatibility, but its use is recommended).
 
 > Renamed in `6.x` from `draft_polli_ratelimit_headers` to `standardHeaders`.
+
 ### `requestPropertyName`
 
 > `string`
+
 The name of the property on the Express `request` object to store the rate limit
 info.
 
@@ -93,6 +101,7 @@ Defaults to `'rateLimit'`.
 ### `skipFailedRequests`
 
 > `boolean`
+
 When set to `true`, failed requests won't be counted. Request considered failed
 when the `requestWasSuccessful` option returns `false`. By default, this means
 requests fail when:
@@ -111,6 +120,7 @@ Defaults to `false`.
 ### `skipSuccessfulRequests`
 
 > `boolean`
+
 If `true`, the library will (by default) skip all requests that are considered
 'failed' by the `requestWasSuccessful` function. By default, this means requests
 succeed when the response status code < 400.
@@ -124,6 +134,7 @@ Defaults to `false`.
 ### `keyGenerator`
 
 > `function`
+
 Method to generate custom identifiers for clients.
 
 Should be a (sync/async) function that accepts the Express `request` and
@@ -141,6 +152,7 @@ const limiter = rateLimit({
 ### `handler`
 
 > `function`
+
 Express request handler that sends back a response when a client is
 rate-limited.
 
@@ -154,12 +166,13 @@ const limiter = rateLimit({
 })
 ```
 
-### `onLimitReached`
+### ~`onLimitReached`~
 
-> `function`
-A (sync/async) function that accepts the Express `request` and `response`
+> ~`function`~
+
+~A (sync/async) function that accepts the Express `request` and `response`
 objects that is called when a client has reached their rate limit, and will be
-rate limited on their next request.
+rate limited on their next request.~
 
 This method was
 [deprecated in v6](https://github.com/nfriedly/express-rate-limit/releases/v6.0.0) -
@@ -168,6 +181,7 @@ Please use a custom `handler` that checks the number of hits instead.
 ### `skip`
 
 > `function`
+
 Function to determine whether or not this request counts towards a client's
 quota. Should be a (sync/async) function that accepts the Express `request` and
 `response` objects and then returns `true` or `false`.
@@ -194,6 +208,7 @@ const limiter = rateLimit({
 ### `requestWasSuccessful`
 
 > `function`
+
 Method to determine whether or not the request counts as 'succesful'. Used when
 either `skipSuccessfulRequests` or `skipFailedRequests` is set to true. Should
 be a (sync/async) function that accepts the Express `request` and `response`
@@ -212,6 +227,7 @@ const limiter = rateLimit({
 ### `store`
 
 > `Store`
+
 The `Store` to use to store the hit count for each client.
 
 By default, the [`memory-store`](source/memory-store.ts) is used.
