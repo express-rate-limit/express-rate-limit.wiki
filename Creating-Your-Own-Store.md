@@ -133,7 +133,7 @@ const limiter = rateLimit({
 })
 ```
 
-# JavaScript
+### JavaScript
 
 ```js
 /**
