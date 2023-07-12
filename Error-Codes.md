@@ -6,7 +6,7 @@ This error is thrown whenever `request.ip` is undefined. It could indicate a mis
 
 This error is thrown whenever the IP address is not a valid IPV4/IPV6 address, or when the IP address contains a port number. The port from which a request comes can be changed simply by opening or closing a browser, or when using an Azure proxy, thus opening up avenues for bypassing the rate limit. Consider using a custom `keyGenerator` function that strips out the port number (`request.ip.replace(/:\d+[^:]*$/, '')`, or that uses something like an API key or bearer token to count the hits against.
 
-See #234 for more information on this issue.
+See [#234](https://github.com/express-rate-limit/express-rate-limit/issues/234) for more information on this issue.
 
 ## `ERR_ERL_PERMISSIVE_TRUST_PROXY`
 
