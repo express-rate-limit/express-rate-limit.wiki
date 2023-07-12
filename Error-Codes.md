@@ -1,16 +1,18 @@
 ## `ERR_ERL_UNDEFINED_IP_ADDRESS`
 
-This error is thrown whenever `request.ip` is undefined. It could indicate a misconfiguration in server settings, or that [the client disconnected](https://nodejs.org/api/net.html#net_socket_remoteaddress) before the request could be processed.
+This error is logged whenever `request.ip` is undefined. It could indicate a misconfiguration in server settings, or that [the client disconnected](https://nodejs.org/api/net.html#net_socket_remoteaddress) before the request could be processed.
+
+(It could also indicate that a server other than express is being used, which is not a supported use-case.)
 
 ## `ERR_ERL_INVALID_IP_ADDRESS`
 
-This error is thrown whenever the IP address is not a valid IPV4/IPV6 address, or when the IP address contains a port number. The port from which a request comes can be changed simply by opening or closing a browser, or when using an Azure proxy, thus opening up avenues for bypassing the rate limit. Consider using a custom `keyGenerator` function that strips out the port number (`request.ip.replace(/:\d+[^:]*$/, '')`, or that uses something like an API key or bearer token to count the hits against.
+This error is logged whenever the IP address is not a valid IPV4/IPV6 address, or when the IP address contains a port number. The port from which a request comes can be changed simply by opening or closing a browser, or when using an Azure proxy, thus opening up avenues for bypassing the rate limit. Consider using a custom `keyGenerator` function that strips out the port number (`request.ip.replace(/:\d+[^:]*$/, '')`, or that uses something like an API key or bearer token to count the hits against.
 
 See [#234](https://github.com/express-rate-limit/express-rate-limit/issues/234) for more information on this issue.
 
 ## `ERR_ERL_PERMISSIVE_TRUST_PROXY`
 
-This error is thrown when the trust proxy setting is set to `true`.
+This error is logged when the trust proxy setting is set to `true`.
 
 If this is set to true, it will cause express to return the leftmost entry in the `X-Forwarded-For` header as the client's IP. This header could be set by the proxy or a malicious client, opening up avenues for bypassing the rate limiter.
 
@@ -18,4 +20,8 @@ Refer to the [Troubleshooting Proxy Issues](https://github.com/express-rate-limi
 
 ## `ERR_ERL_UNSET_TRUST_PROXY`
 
-This error is thrown when the `X-Forwarded-For` header is set (indicating use of a proxy), but the trust proxy setting is undefined. Refer to the [Troubleshooting Proxy Issues](https://github.com/express-rate-limit/express-rate-limit/wiki/Troubleshooting-Proxy-Issues) page for a guide to set the `trust proxy` value correctly.
+This error is logged when the `X-Forwarded-For` header is set (indicating use of a proxy), but the trust proxy setting is undefined. 
+
+If this error occurs on every request, it likely indicates a configuration issue. Refer to the [Troubleshooting Proxy Issues](https://github.com/express-rate-limit/express-rate-limit/wiki/Troubleshooting-Proxy-Issues) page for a guide to set the `trust proxy` value correctly.
+
+If this error occurs only rarely, it may indicate a malicious user probing for weaknesses. Explicitly setting `app.set('trust proxy', false)` will prevent this error from being logged.
