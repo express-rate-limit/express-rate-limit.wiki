@@ -2,7 +2,7 @@
 
 This error is logged whenever `request.ip` is undefined. It could indicate a misconfiguration in server settings, or that [the client disconnected](https://nodejs.org/api/net.html#net_socket_remoteaddress) before the request could be processed.
 
-(It could also indicate that a server other than express is being used, which is not a supported use-case.)
+(It could also indicate that a server other than [Express](http://expressjs.com/) is being used, which is not a supported use-case.)
 
 ## `ERR_ERL_INVALID_IP_ADDRESS`
 
