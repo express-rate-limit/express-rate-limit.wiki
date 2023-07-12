@@ -19,6 +19,7 @@ client IP:
 ```ts
 app.set('trust proxy', 1)
 app.get('/ip', (request, response) => response.send(request.ip))
+
 ```
 
 Go to `/ip` and see the IP address returned in the response. If it matches your
@@ -26,6 +27,14 @@ IP address (which you can get by going to http://ip.nfriedly.com/ or
 https://api.ipify.org/), then the number of proxies is correct and the rate
 limiter should now work correctly. If not, then keep increasing the number until
 it does.
+
+Additionally, you may add this endpoint:
+
+```js
+app.get('/x-forwarded-for' (request, response) => response.send(request.headers['x-forwarded-for']))
+```
+
+and then visit `/x-forwarded-for` to see the value of the X-Forwarded-For header.
 
 For more information about the `trust proxy` setting, take a look at the
 [official Express documentation](https://expressjs.com/en/guide/behind-proxies.html).
