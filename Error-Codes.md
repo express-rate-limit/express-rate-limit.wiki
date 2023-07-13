@@ -30,12 +30,12 @@ Refer to the [Troubleshooting Proxy Issues](https://github.com/express-rate-limi
 
 This check will be prevented if a custom `keyGenerator` is supplied.
 
-## `ERR_ERL_UNSET_TRUST_PROXY`
+## `ERR_ERL_UNEXPECTED_X_FORWARDED_FOR`
 
-This error is logged when the `X-Forwarded-For` header is set (indicating use of a proxy), but the trust proxy setting is undefined. 
+This error is logged when the `X-Forwarded-For` header is set (indicating use of a proxy), but the trust proxy setting is `false` (which is the default value). 
 
-If this error occurs on every request, it likely indicates a configuration issue. Refer to the [Troubleshooting Proxy Issues](https://github.com/express-rate-limit/express-rate-limit/wiki/Troubleshooting-Proxy-Issues) page for a guide to set the `trust proxy` value correctly.
+This usually indicates a configuration issue that will cause express-rate-limit to apply it's limits global rather than on a per-user basis. Refer to the [Troubleshooting Proxy Issues](https://github.com/express-rate-limit/express-rate-limit/wiki/Troubleshooting-Proxy-Issues) page for a guide to set the `trust proxy` value correctly.
 
-If this error occurs only rarely, it may indicate a malicious user probing for vulnerabilities. Explicitly setting `app.set('trust proxy', false)` will prevent this error from being logged.
+If this error occurs only rarely, and you do not have a reverse proxy, it may indicate a malicious user probing for vulnerabilities.
 
 This check will be prevented if a custom `keyGenerator` is supplied.
