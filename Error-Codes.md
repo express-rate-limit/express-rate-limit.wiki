@@ -1,6 +1,6 @@
 By default, express-rate-limit runs a number of validation checks to look for common configuration issues and similar issues. If a validation check fails, an error is logged to the console. 
 
-Validation checks may disabled globally by passing `validate: false` in the options. Additionally, specific checks will be disabled in some circumstances, discussed below. Finally, all validations are automatically disabled after the first request. (Note that if multiple requests come in simultaneously, validations may run more than once.)
+Validation checks may disabled globally by passing `validate: false` in the options. Additionally, specific checks will be disabled in some circumstances, discussed below. Finally, all validation checks are automatically disabled after the first request. (Note that if multiple requests come in simultaneously, validation checks may run more than once.)
 
 ## `ERR_ERL_UNDEFINED_IP_ADDRESS`
 
