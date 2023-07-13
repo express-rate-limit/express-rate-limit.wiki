@@ -31,7 +31,7 @@ it does.
 Additionally, you may add this endpoint:
 
 ```js
-app.get('/x-forwarded-for' (request, response) => response.send(request.headers['x-forwarded-for']))
+app.get('/x-forwarded-for', (request, response) => response.send(request.headers['x-forwarded-for']))
 ```
 
 and then visit `/x-forwarded-for` to see the value of the X-Forwarded-For header.
