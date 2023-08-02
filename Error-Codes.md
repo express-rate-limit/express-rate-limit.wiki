@@ -1,4 +1,4 @@
-By default, express-rate-limit runs a number of validation checks to look for common configuration issues and similar issues. If a validation check fails, an error is logged to the console. 
+By default, express-rate-limit runs a number of validation checks to look for common configuration issues. If a validation check fails, an error is logged to the console. 
 
 Validation checks may be disabled globally by passing `validate: false` in the options. Additionally, specific checks will be disabled in some circumstances, discussed below. Finally, all validation checks are automatically disabled after the first request. (Note that if multiple requests come in simultaneously, validation checks may run more than once.)
 
@@ -39,3 +39,12 @@ This usually indicates a configuration issue that will cause express-rate-limit 
 If this error occurs only rarely, and you do not have a reverse proxy, it may indicate a malicious user probing for vulnerabilities.
 
 This check will be prevented if a custom `keyGenerator` is supplied.
+
+## `ERR_ERL_DOUBLE_COUNT`
+
+This indicates that the hit count for a given IP or key was incremented more than once for a single request. It could happen if the same instance of express-rate-limit is called more than once, or if multiple instances are called that use the same Store.
+
+If only a single rate limit is desired, find and remove the extra rateLimit call(s).
+
+If multiple rate limits are desired, consider setting a custom `keyGenerator` for each to prevent double-counting.
+
