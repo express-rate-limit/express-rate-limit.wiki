@@ -48,3 +48,5 @@ If only a single rate limit is desired, find and remove the extra rateLimit call
 
 If multiple rate limits are desired, consider setting a custom `keyGenerator` for each to prevent double-counting.
 
+In rare circumstances this error can be a false positive. This would include situations where multiple rate limiters are configured to use the same key but different backed databases. Setting a unique key per rate limiter would prevent this.
+
