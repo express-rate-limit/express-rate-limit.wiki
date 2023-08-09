@@ -43,7 +43,7 @@ For more information about the `trust proxy` setting, take a look at the
 
 **The rate limiter can be bypassed easily if behind a reverse proxy that includes port numbers in `X-Forwarded-For` header**
 
-A problem arises because the format of the `X-Forwarded-For` header isn't standardized between every reverse proxy out there, and Express takes the first untrusted value and sets it as `request.ip`.
+A problem arises because the format of the `X-Forwarded-For` header isn't standardized between every reverse proxy out there, and Express takes the trusted value verbatim and sets it as `request.ip`.
 
 While some reverse proxy pass a comma delimited list of IP address, some proxies (e.g., Azure's Application Gateway) will pass a comma delimited list of IP:PORT instead, where the port is the source port, which unfortunately can change with every request. Because of this, a user can simply close and re-open their browser to bypass the rate limit timer as their source port of their HTTP request will change, even if their IP is the same. This could also be automated in some kind of script for API abuse.
 
@@ -52,13 +52,12 @@ As a workaround, you could strip the port number from the IP address by using a 
 ```ts
 keyGenerator(request: Request, _response: Response): string {
 	if (!request.ip) {
-		console.error(
-			'WARN | `express-rate-limit` | `request.ip` is undefined. You can avoid this by providing a custom `keyGenerator` function, but it may be indicative of a larger issue.',
-		)
+		console.error('Warning: request.ip is missing!')
+		return req.socket.remoteAddress
 	}
 
 	return request.ip.replace(/:\d+[^:]*$/, '')
 }
 ```
 
-See issue [#234](https://github.com/nfriedly/express-rate-limit/issues/234) for more info on this issue.
+See issue [#234](https://github.com/nfriedly/express-rate-limit/issues/234) for more info.
