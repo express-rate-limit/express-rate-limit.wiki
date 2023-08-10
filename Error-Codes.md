@@ -50,3 +50,8 @@ If multiple rate limits are desired, consider setting a custom `keyGenerator` fo
 
 In rare circumstances this error can be a false positive. This would include situations where multiple rate limiters are configured to use the same key but different backed databases. Setting a unique key per rate limiter would prevent this.
 
+## `WRN_ERL_MAX_ZERO`
+
+Prior to version 7, the rate limiter would be disabled upon passing `max: 0` as part of the options. Post v7.0.0, this is no longer the case - the rate limiting will apply from the very first request instead. See [#369](https://github.com/express-rate-limit/express-rate-limit/discussions/369) for more information.
+
+To recreate the original behaviour of disabling the rate limiter entirely, use the [`skip`](https://github.com/express-rate-limit/express-rate-limit#skip) function instead. 
