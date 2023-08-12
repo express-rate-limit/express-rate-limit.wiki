@@ -52,6 +52,22 @@ In rare circumstances this error can be a false positive. This would include sit
 
 ## `WRN_ERL_MAX_ZERO`
 
-Prior to version 7, the rate limiter would be disabled upon passing `max: 0` as part of the options. Post v7.0.0, this is no longer the case - the rate limiting will apply from the very first request instead. See [#369](https://github.com/express-rate-limit/express-rate-limit/discussions/369) for more information.
+In express-rate-limit version 6 and older, the rate limiter would be disabled upon passing `max: 0` as part of the options. Starting with v7.0.0, this is no longer the case - the rate limiting will apply from the very first request instead. See [#369](https://github.com/express-rate-limit/express-rate-limit/discussions/369) for more information.
 
-To recreate the original behaviour of disabling the rate limiter entirely, use the [`skip`](https://github.com/express-rate-limit/express-rate-limit#skip) function instead. 
+To recreate the original behavior of disabling the rate limiter entirely, use the [`skip`](https://github.com/express-rate-limit/express-rate-limit#skip) function instead.
+
+## `WRN_ERL_DEPRECATED_ON_LIMIT_REACHED`
+
+The `onLimitReached` configuration option was deprecated in express-rate-limit v6 and removed in v7. To replicate it's behavior, set a custom handler like so:
+
+```js
+const limiter = rateLimit({
+	// ...
+	handler: (request, response, next, options) => {
+		if (request.rateLimit.current === request.rateLimit.limit + 1) {
+			// onLimitReached code here
+		}
+		response.status(options.statusCode).send(options.message)
+	},
+})
+```
