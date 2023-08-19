@@ -50,6 +50,14 @@ If multiple rate limits are desired, consider setting a custom `keyGenerator` fo
 
 In rare circumstances this error can be a false positive. This would include situations where multiple rate limiters are configured to use the same key but different backed databases. Setting a unique key per rate limiter would prevent this.
 
+## `ERR_ERL_HEADERS_NO_RESET`
+
+The IETF [RateLimit header fields for HTTP draft 7](https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-ratelimit-headers-07) makes `reset` a required field. However, the legacy `Store` API did not have a way for stores to provide this information.
+
+express-rate-limit attempts to account for this by using the `windowMs` time, which has a default value of 60 seconds if not explicitly set.
+
+To resolve this, either change to a different headers version, such as `draft-6`, or a different [store](https://github.com/express-rate-limit/express-rate-limit#store).
+
 ## `WRN_ERL_MAX_ZERO`
 
 In express-rate-limit version 6 and older, the rate limiter would be disabled upon passing `max: 0` as part of the options. Starting with v7.0.0, this is no longer the case - the rate limiting will apply from the very first request instead. See [#369](https://github.com/express-rate-limit/express-rate-limit/discussions/369) for more information.
