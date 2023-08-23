@@ -79,3 +79,7 @@ const limiter = rateLimit({
 	},
 })
 ```
+
+## `WRN_ERL_DEPRECATED_DRAFT_POLLI_HEADERS`
+
+The `draft_polli_ratelimit_headers` option was deprecated in express-rate-limit v6 and removed in v7. Please use the `standardHeaders: 'draft-6'` option to replicate its behaviour, or use the recommended `standardHeaders: 'draft-7'` option instead.
