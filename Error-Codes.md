@@ -40,6 +40,12 @@ If this error occurs only rarely, and you do not have a reverse proxy, it may in
 
 This check will be prevented if a custom `keyGenerator` is supplied.
 
+## `ERR_ERL_INVALID_HITS`
+
+This indicates an issue with the Store and/or it's underlying data storage mechanism. 
+
+Ensure the Store returns a positive integer for the `totalHits` value when `increment()` is called. If this is not possible, the store should throw an error.
+
 ## `ERR_ERL_DOUBLE_COUNT`
 
 This indicates that the hit count for a given IP or key was incremented more than once for a single request. It could happen if the same instance of express-rate-limit is called more than once, or if multiple instances are called that use the same Store.
