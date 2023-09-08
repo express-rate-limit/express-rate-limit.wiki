@@ -64,6 +64,27 @@ express-rate-limit attempts to account for this by using the `windowMs` time, wh
 
 To resolve this, either change to a different headers version, such as `draft-6`, or a different [store](https://github.com/express-rate-limit/express-rate-limit#store).
 
+## `ERR_ERL_UNKNOWN_VALIDATION`
+
+express-rate-limit allows for specific validation checks to be enabled or disabled, but only ones that it knows about. If an unknown validation check is referenced in the `validate` configuration object, this error will be logged.
+
+This could be due to a typo in the express-rate-limit `validate` configuration, or the configuration could be intended for a different version of express-rate-limit that includes the unrecognized validation check.
+
+To resolve this, remove the specified key from your configuration.
+
+To prevent the validation check that logs this error, set the `validate.validationsConfig` option to `false`:
+
+```js
+const limiter = rateLimit({
+	validate: {
+		validationsConfig: false,
+		// ...
+		default: true,
+	},
+	// ...
+})
+```
+
 ## `WRN_ERL_MAX_ZERO`
 
 In express-rate-limit version 6 and older, the rate limiter would be disabled upon passing `max: 0` as part of the options. Starting with v7.0.0, this is no longer the case - the rate limiting will apply from the very first request instead. See [#369](https://github.com/express-rate-limit/express-rate-limit/discussions/369) for more information.
