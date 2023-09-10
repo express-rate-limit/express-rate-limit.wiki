@@ -56,6 +56,8 @@ If multiple rate limits are desired, consider setting a custom `keyGenerator` fo
 
 In rare circumstances this error can be a false positive. This would include situations where multiple rate limiters are configured to use the same key but different backed databases. Setting a unique key per rate limiter would prevent this.
 
+ℹ️ Note: express-rate-limit prior to v6.11.1 did not take a store prefixes into account, and thus could log this incorrectly if two instances use different prefixes.
+
 ## `ERR_ERL_HEADERS_NO_RESET`
 
 The IETF [RateLimit header fields for HTTP draft 7](https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-ratelimit-headers-07) makes `reset` a required field. However, the legacy `Store` API did not have a way for stores to provide this information.
