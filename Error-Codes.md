@@ -1,6 +1,6 @@
 By default, express-rate-limit runs a number of validation checks to look for common configuration issues. If a validation check fails, an error is logged to the console. 
 
-Validation checks may be disabled globally by passing `validate: false` in the options. Additionally, specific checks will be disabled in some circumstances, discussed below. Finally, all validation checks are automatically disabled after the first request. (Note that if multiple requests come in simultaneously, validation checks may run more than once.)
+Validation checks may be disabled globally by passing `validate: false` in the options, or disabled individually with the settings documented below. Additionally, specific checks will be disabled in some circumstances, also discussed below. Finally, all validation checks are automatically disabled after the first request. (Note that if multiple requests come in simultaneously, validation checks may run more than once.)
 
 ## `ERR_ERL_UNDEFINED_IP_ADDRESS`
 
@@ -9,6 +9,8 @@ This error is logged whenever `request.ip` is undefined. It could indicate a mis
 (It could also indicate that a server other than [Express](http://expressjs.com/) is being used, which is not a supported use-case.)
 
 This check will be prevented if a custom `keyGenerator` is supplied.
+
+Set `validate: {ip: false}` in the options to disable the check (express-rate-limit v7.0.0 or newer).
 
 ## `ERR_ERL_INVALID_IP_ADDRESS`
 
@@ -20,6 +22,8 @@ See [#234](https://github.com/express-rate-limit/express-rate-limit/issues/234) 
 
 This check will be prevented if a custom `keyGenerator` is supplied.
 
+Set `validate: {ip: false}` in the options to disable the check (express-rate-limit v7.0.0 or newer).
+
 ## `ERR_ERL_PERMISSIVE_TRUST_PROXY`
 
 This error is logged when the trust proxy setting is set to `true`.
@@ -29,6 +33,8 @@ If this is set to true, it will cause express to return the leftmost entry in th
 Refer to the [Troubleshooting Proxy Issues](https://github.com/express-rate-limit/express-rate-limit/wiki/Troubleshooting-Proxy-Issues) page for a guide to set the `trust proxy` value correctly.
 
 This check will be prevented if a custom `keyGenerator` is supplied.
+
+Set `validate: {trustProxy: false}` in the options to disable the check (express-rate-limit v7.0.0 or newer).
 
 ## `ERR_ERL_UNEXPECTED_X_FORWARDED_FOR`
 
@@ -40,11 +46,15 @@ If this error occurs only rarely, and you do not have a reverse proxy, it may in
 
 This check will be prevented if a custom `keyGenerator` is supplied.
 
+Set `validate: {xForwardedForHeader: false}` in the options to disable the check (express-rate-limit v7.0.0 or newer).
+
 ## `ERR_ERL_INVALID_HITS`
 
 This indicates an issue with the Store and/or it's underlying data storage mechanism. 
 
 Ensure the Store returns a positive integer for the `totalHits` value when `increment()` is called. If this is not possible, the store should throw an error.
+
+Set `validate: {positiveHits: false}` in the options to disable the check (express-rate-limit v7.0.0 or newer).
 
 ## `ERR_ERL_DOUBLE_COUNT`
 
@@ -58,6 +68,8 @@ In rare circumstances this error can be a false positive. This would include sit
 
 ℹ️ Note: express-rate-limit prior to v6.11.1 did not take a store prefixes into account, and thus could log this incorrectly if two instances use different prefixes.
 
+Set `validate: {singleCount: false}` in the options to disable the check (express-rate-limit v7.0.0 or newer).
+
 ## `ERR_ERL_HEADERS_NO_RESET`
 
 The IETF [RateLimit header fields for HTTP draft 7](https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-ratelimit-headers-07) makes `reset` a required field. However, the legacy `Store` API did not have a way for stores to provide this information.
@@ -65,6 +77,8 @@ The IETF [RateLimit header fields for HTTP draft 7](https://datatracker.ietf.org
 express-rate-limit attempts to account for this by using the `windowMs` time, which has a default value of 60 seconds if not explicitly set.
 
 To resolve this, either change to a different headers version, such as `draft-6`, or a different [store](https://github.com/express-rate-limit/express-rate-limit#store).
+
+Set `validate: {headersResetTime: false}` in the options to disable the check (express-rate-limit v7.0.0 or newer).
 
 ## `ERR_ERL_UNKNOWN_VALIDATION`
 
@@ -87,11 +101,15 @@ const limiter = rateLimit({
 })
 ```
 
+Set `validate: {validationsConfig: false}` in the options to disable the check (express-rate-limit v7.0.0 or newer).
+
 ## `WRN_ERL_MAX_ZERO`
 
 In express-rate-limit version 6 and older, the rate limiter would be disabled upon passing `max: 0` as part of the options. Starting with v7.0.0, this is no longer the case - the rate limiting will apply from the very first request instead. See [#369](https://github.com/express-rate-limit/express-rate-limit/discussions/369) for more information.
 
 To recreate the original behavior of disabling the rate limiter entirely, use the [`skip`](https://github.com/express-rate-limit/express-rate-limit#skip) function instead.
+
+Set `validate: {limit: false}` in the options to disable the check (express-rate-limit v7.0.0 or newer).
 
 ## `WRN_ERL_DEPRECATED_ON_LIMIT_REACHED`
 
@@ -109,6 +127,10 @@ const limiter = rateLimit({
 })
 ```
 
+Set `validate: {onLimitReached: false}` in the options to disable the check (express-rate-limit v7.0.0 or newer).
+
 ## `WRN_ERL_DEPRECATED_DRAFT_POLLI_HEADERS`
 
 The `draft_polli_ratelimit_headers` option was deprecated in express-rate-limit v6 and removed in v7. Please use the `standardHeaders: 'draft-6'` option to replicate its behaviour, or use the recommended `standardHeaders: 'draft-7'` option instead.
+
+Set `validate: {draftPolliHeaders: false}` in the options to disable the check (express-rate-limit v7.0.0 or newer).
