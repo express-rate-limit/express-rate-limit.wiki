@@ -2,13 +2,15 @@
 
 A custom store will internally track how many hits each identifier (IP address) has received and automatically reduce that hit count as time elapses.
 
-A `Store` **must** have the `increment`, `decrement`, and `resetKey` public methods. It may optionally have the `init` and `resetAll` public methods, as well as a `constructor` and any number of private methods.
+A `Store` **must** have the `increment`, `decrement`, and `resetKey` public methods. It may optionally have the `init` and `resetAll` public methods (for backwards compatibility with express-rate-limit versions prior to 6.0.0), as well as a `constructor` and any number of private methods.
 
 The `increment` method is the primary interface between the middleware and the store. It adds 1 to the internal count for a key and returns an object consisting of the new internal count (`totalHits`) and the time that the count will reach 0 (`resetTime`).
 
 The `decrement` method is used only to 'uncount' requests when one or both of the `skipSuccessfulRequests` or `skipFailedRequests` options are enabled.
 
 The `init` method allows the store to set itself up using the options passed to the middleware. The store can get the `windowMs` option from this method.
+
+In `package.json`, set `"peerDependencies": { "express-rate-limit": ">=6" }` if the store does not include `incr()`, or `>=2.3.0` if the store does have the `incr()` method. Also put `express-rate-limit` in the `devDependencies` with a more specific version for local testing and typescript definitions.
 
 Examples:
 
