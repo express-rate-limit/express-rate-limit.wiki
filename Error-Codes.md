@@ -134,3 +134,11 @@ Set `validate: {onLimitReached: false}` in the options to disable the check (exp
 The `draft_polli_ratelimit_headers` option was deprecated in express-rate-limit v6 and removed in v7. Please use the `standardHeaders: 'draft-6'` option to replicate its behaviour, or use the recommended `standardHeaders: 'draft-7'` option instead.
 
 Set `validate: {draftPolliHeaders: false}` in the options to disable the check (express-rate-limit v7.0.0 or newer).
+
+## `WRN_ESD_DELAYMS`
+
+The behaviour of the `delayMs` option was changed in express-slow-down v2.
+
+If `delayMs` is set to a number, the previous behavior multiplied the `delayMs` value by the number of slowed requests to determine the delay to apply. The new behavior treats a numeric value as a fixed delay that is applied to each slowed request without multiplication. Set the `delayMs` option to `(used) => (used - this.delayAfter) * 1000` to restore old behavior (change `1000` to match the old value, if necessary).
+
+The `delayMs` function signature was also changed. Previously, the signature was `function(req, res): number`. Now, it is `function(used, req, res): number | Promise<number>` where `used` is the number of hits from this client during the current window.
