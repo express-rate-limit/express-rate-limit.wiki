@@ -1,3 +1,9 @@
+# ⚠️ Outdated
+
+This documentation has moved, see https://express-rate-limit.mintlify.app/reference/error-codes for the up-to-date version
+
+---
+
 By default, express-rate-limit runs a number of validation checks to look for common configuration issues. If a validation check fails, an error is logged to the console. 
 
 Validation checks may be disabled globally by passing `validate: false` in the options, or disabled individually with the settings documented below. Additionally, specific checks will be disabled in some circumstances, also discussed below. Finally, all validation checks are automatically disabled after the first request. (Note that if multiple requests come in simultaneously, validation checks may run more than once.)
